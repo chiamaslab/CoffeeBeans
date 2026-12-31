@@ -1,10 +1,14 @@
 # Coffee bean experiment
 
-An interactive, local web visualization of the coffee bean experiment. Python generates each random draw and applies the replacement rule. The web page animates the beans and lets you explore without showing a predicted result or explanation.
+[**Run the experiment in your browser**](https://chiamaslab.github.io/CoffeeBeans/)
+
+Fill a can with black and white beans. Draw two at random. If they match, put back a white bean. Otherwise, put back a black one. Can you predict the color of the last bean?
+
+The simulation runs entirely in your browser. You can change the starting counts, watch one draw at a time, or replay a sequence using its seed.
 
 ## Run
 
-Requires Python 3.10 or later. No packages to install.
+To run locally, open `docs/index.html` in a browser. To serve the same page and the Python API on your computer, use Python 3.10 or later. No packages to install.
 
 ```sh
 python3 server.py
@@ -31,10 +35,12 @@ The page pauses automatically when its browser tab is hidden. Motion is simplifi
 
 ## Files
 
-- `simulation.py`: Python simulation and input validation.
-- `server.py`: local web server and JSON API.
-- `web/`: page, styles, and animation controls.
-- `test_simulation.py`: simulation and server checks.
+GitHub Pages publishes `docs/` from the `main` branch. The page uses no external services, fonts, or scripts.
+
+- `docs/simulation.js` generates draws in the browser.
+- `docs/index.html`, `docs/style.css`, and `docs/app.js` provide the interface and animation.
+- `simulation.py` generates the same draws from the same counts and seed in Python.
+- `server.py` serves the page and the local `POST /api/simulate` endpoint.
 
 ## Check
 
@@ -42,4 +48,4 @@ The page pauses automatically when its browser tab is hidden. Motion is simplifi
 python3 -m unittest -v
 ```
 
-The server listens on your own computer only. The app uses no external services, fonts, or scripts.
+The tests cover the Python simulation and local server. When Node.js is installed, they also compare the browser and Python simulations draw by draw.

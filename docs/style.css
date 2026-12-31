@@ -10,10 +10,12 @@ button:focus-visible, input:focus-visible, summary:focus-visible { outline: 3px 
 button:not(:disabled):active { transform: translateY(1px); }
 .app { max-width: 1320px; margin: auto; padding: 42px 48px 24px; }
 .page-header { display: flex; align-items: center; justify-content: space-between; gap: 32px; margin-bottom: 36px; }
+.page-header > div { flex-shrink: 0; }
 .eyebrow { font-size: .75rem; letter-spacing: .14em; text-transform: uppercase; font-weight: 650; margin: 0 0 9px; color: var(--muted); }
 h1 { font-family: Georgia, "Times New Roman", serif; font-weight: 400; font-size: clamp(2.4rem, 4.2vw, 3.75rem); line-height: 1.05; letter-spacing: -.055em; margin: 0; }
 .title-dot { color: #23856b; }
 .intro { font-size: 1rem; color: var(--muted); line-height: 1.65; margin: 0; }
+.intro-mobile { display: none; }
 .workspace { display: grid; grid-template-columns: 254px minmax(0, 1fr); gap: 40px; align-items: start; }
 .controls { padding: 7px 0 0; }
 .section-title { display: flex; align-items: center; gap: 10px; margin-bottom: 22px; }
@@ -66,8 +68,6 @@ input[type="number"] { width: 100%; min-width: 0; border: 1px solid #cbd3cd; bac
 .live-counts .swatch { margin-right: 3px; width: 10px; height: 13px; }
 .canvas-wrap { position: relative; height: 390px; margin: 0 15px; }
 canvas { width: 100%; height: 100%; display: block; }
-.loading { position: absolute; inset: 0; display: grid; place-items: center; font-size: .875rem; color: #c0cec6; }
-.loading[hidden] { display: none; }
 .can-footer { display: flex; justify-content: space-between; gap: 14px; padding: 16px 26px 22px; color: #b6c4bd; font-size: .8rem; }
 .can-footer strong { color: #f9faf7; font-size: 1.25rem; font-weight: 500; padding-right: 5px; font-variant-numeric: tabular-nums; }
 #draw-counter { font-variant-numeric: tabular-nums; align-self: center; }
@@ -94,8 +94,8 @@ h3 { font-size: 1.05rem; font-weight: 500; margin: 0 0 6px; line-height: 1.4; }
 .error { color: #a42631; font-size: .8rem; line-height: 1.5; }
 .sr-only { position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip: rect(0,0,0,0); white-space: nowrap; border: 0; }
 @media (min-width: 1500px) { .app { padding-top: 55px; } .canvas-wrap { height: 460px; } }
-@media (max-width: 1100px) { .app { padding: 30px; } .workspace { gap: 26px; grid-template-columns: 235px minmax(0, 1fr); } .seed-display { display: none; } .draw-equation { gap: 10px; } .bean-slot { width: 21px; height: 32px; } .draw-panel { gap: 14px; } }
-@media (max-width: 820px) { .app { padding: 24px; } .page-header { margin-bottom: 27px; } .intro { font-size: .875rem; } .workspace { grid-template-columns: 1fr; gap: 22px; } .controls { display: grid; grid-template-columns: 1fr 1fr; gap: 25px; } .speed-section { border-top: 0; margin-top: 0; padding-top: 0; } .rules { display: none; } .section-title { margin-bottom: 15px; } .seed-details { margin: 11px 0; } .canvas-wrap { height: 380px; } .seed-display { display: block; } .page-footer { margin-top: 25px; } }
-@media (max-width: 520px) { .app { padding: 22px 16px; } .page-header { display: block; } .intro { margin-top: 12px; } .intro br { display: none; } .controls { grid-template-columns: 1fr; gap: 24px; } .speed-section { padding-top: 20px; border-top: 1px solid var(--line); } .speed-section .section-title { margin-bottom: 13px; } .speed-range { margin-top: 12px; } .seed-details { margin-top: 14px; } .canvas-wrap { height: 330px; margin: 0 8px; } .can-header { padding: 18px 16px 8px; gap: 8px; flex-wrap: wrap; } .can-heading { gap: 7px; } .live-counts { gap: 10px; } .count-name { display: none; } .can-footer { padding: 12px 16px 18px; font-size: .75rem; } .can-footer strong { font-size: 1.1rem; } .playback-buttons { width: 100%; gap: 5px; } .button { padding: 11px 12px; } .button-primary { min-width: 0; flex: 1; } .seed-display { display: none; } .draw-panel { align-items: flex-start; flex-direction: column; gap: 20px; } .draw-equation { gap: 16px; padding: 0 8px; } .bean-slot { width: 27px; height: 39px; } .page-footer { flex-direction: column; gap: 8px; line-height: 1.4; } }
+@media (max-width: 1100px) { .app { padding: 30px; } .workspace { gap: 26px; grid-template-columns: 235px minmax(0, 1fr); } .transport { flex-wrap: wrap; } .draw-equation { gap: 10px; } .bean-slot { width: 21px; height: 32px; } .draw-panel { gap: 14px; } }
+@media (max-width: 820px) { .app { padding: 24px; } .page-header { margin-bottom: 27px; } .intro { font-size: .875rem; } .intro-desktop { display: none; } .intro-mobile { display: inline; } .workspace { grid-template-columns: 1fr; gap: 22px; } .experiment { grid-row: 1; } .controls { display: grid; grid-template-columns: 1fr 1fr; gap: 25px; } .speed-section { border-top: 0; margin-top: 0; padding-top: 0; } .rules { display: none; } .section-title { margin-bottom: 15px; } .seed-details { margin: 11px 0; } .canvas-wrap { height: 380px; } .page-footer { margin-top: 25px; } }
+@media (max-width: 520px) { .app { padding: 22px 16px; } .page-header { display: block; } .intro { margin-top: 12px; } .intro br { display: none; } .controls { grid-template-columns: 1fr; gap: 24px; } .speed-section { padding-top: 20px; border-top: 1px solid var(--line); } .speed-section .section-title { margin-bottom: 13px; } .speed-range { margin-top: 12px; } .seed-details { margin-top: 14px; } .canvas-wrap { height: 330px; margin: 0 8px; } .can-header { padding: 18px 16px 8px; gap: 8px; flex-wrap: wrap; } .can-heading { gap: 7px; } .live-counts { gap: 10px; } .count-name { display: none; } .can-footer { padding: 12px 16px 18px; font-size: .75rem; } .can-footer strong { font-size: 1.1rem; } .playback-buttons { width: 100%; gap: 5px; } .button { padding: 11px 12px; } .button-primary { min-width: 0; flex: 1; } .draw-panel { align-items: flex-start; flex-direction: column; gap: 20px; } .draw-equation { gap: 16px; padding: 0 8px; } .bean-slot { width: 27px; height: 39px; } .page-footer { flex-direction: column; gap: 8px; line-height: 1.4; } }
 @media (prefers-reduced-motion: reduce) { *, *::before, *::after { transition: none !important; } }
 @media (max-width: 360px) { .playback-buttons { display: grid; grid-template-columns: 1fr 1fr; } .button-primary { grid-column: 1 / -1; } }

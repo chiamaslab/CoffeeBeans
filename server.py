@@ -14,7 +14,7 @@ from simulation import ValidationError, simulate_request
 
 
 MAX_BODY_BYTES = 16_384
-WEB_ROOT = Path(__file__).resolve().parent / "web"
+WEB_ROOT = Path(__file__).resolve().parent / "docs"
 
 
 def _invalid_json_constant(value):

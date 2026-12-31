@@ -6,7 +6,7 @@ const ctx = canvas.getContext("2d");
 const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)");
 const state = {
   plan: null, beans: new Map(), index: 0, phase: null, playing: false,
-  speed: 2, frame: null, lastTime: null, loading: false, width: 0, height: 0,
+  speed: 2, frame: null, lastTime: null, width: 0, height: 0,
   beforePositions: new Map(), positions: new Map(),
 };
 
@@ -145,15 +145,14 @@ function updateCounts() {
 
 function updateControls() {
   const complete = !!state.plan && state.index === state.plan.events.length && !state.phase;
-  const unavailable = !state.plan || state.loading;
+  const unavailable = !state.plan;
   const active = state.playing || !!state.phase?.single;
   $("play-button").disabled = unavailable || complete;
   $("step-button").disabled = unavailable || complete || active;
   $("reset-button").disabled = unavailable || (!state.index && !state.phase);
-  $("fill-button").disabled = state.loading;
   $("play-label").textContent = complete ? "Complete" : active ? "Pause" : state.index || state.phase ? "Resume" : "Run experiment";
   $("play-icon").textContent = active ? "Ⅱ" : "▶";
-  $("status").textContent = state.loading ? "Loading" : !state.plan ? "Unavailable" : complete ? "Complete"
+  $("status").textContent = unavailable ? "Unavailable" : complete ? "Complete"
     : state.playing ? "Running" : state.phase && state.phase.single ? "One step" : state.index || state.phase ? "Paused" : "Ready";
   $("status").classList.toggle("running", state.playing);
 }
@@ -261,49 +260,28 @@ function reset() {
   updateCounts(); updateControls(); render();
 }
 
-async function fillCan(event) {
+function fillCan(event) {
   if (event) event.preventDefault();
-  if (state.loading) return;
   const error = $("setup-error");
   error.hidden = true;
-  const blackRaw = $("black-input").value.trim();
-  const whiteRaw = $("white-input").value.trim();
-  const black = Number(blackRaw);
-  const white = Number(whiteRaw);
-  const seedRaw = $("seed-input").value.trim();
-  const seed = seedRaw === "" ? null : Number(seedRaw);
-  if (!blackRaw || !whiteRaw || !Number.isInteger(black) || !Number.isInteger(white) || black < 0 || white < 0 || black + white < 1 || black + white > 1000) {
-    error.textContent = "Enter whole numbers, with 1–1,000 beans in total.";
-    error.hidden = false; return;
-  }
-  if ($("seed-input").validity.badInput || (seed !== null && !Number.isSafeInteger(seed))) {
-    error.textContent = "Enter a whole-number seed between −9,007,199,254,740,991 and 9,007,199,254,740,991, or leave it blank.";
-    error.hidden = false; return;
-  }
-  pause();
-  state.loading = true;
-  $("loading").hidden = false;
-  updateControls();
+  const black = $("black-input").valueAsNumber;
+  const white = $("white-input").valueAsNumber;
+  const input = $("seed-input");
+  const seed = input.value === "" && !input.validity.badInput ? null : input.valueAsNumber;
   try {
-    const response = await fetch("/api/simulate", {
-      method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ black, white, seed }),
-      signal: AbortSignal.timeout(10000),
-    });
-    const result = await response.json();
-    if (!response.ok) throw new Error(result.error || "The can could not be filled.");
-    state.plan = result;
-    state.loading = false;
-    reset();
-    announce(`Can filled with ${black} black beans and ${white} white beans.`);
+    state.plan = CoffeeBeansSimulation.simulate({ black, white, seed });
   } catch (err) {
-    error.textContent = err instanceof TypeError || err.name === "TimeoutError"
-      ? "Cannot reach the simulation. Make sure the Python app is running, then try Fill can again." : err.message;
+    error.textContent = err instanceof ReferenceError
+      ? "The simulation could not load. Refresh the page and try again." : err.message;
     error.hidden = false;
-  } finally {
-    state.loading = false;
-    $("loading").hidden = true;
-    updateControls();
+    if (!state.plan) updateControls();
+    return;
   }
+  reset();
+  if (event && window.matchMedia("(max-width: 820px)").matches) {
+    document.querySelector(".can-panel").scrollIntoView({ block: "start" });
+  }
+  announce(`Can filled with ${black} black beans and ${white} white beans.`);
 }
 
 function setSpeed(value) {

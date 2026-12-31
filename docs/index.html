@@ -7,14 +7,16 @@
   <title>Coffee bean experiment</title>
   <meta name="description" content="Set up a can of black and white beans, choose a speed, and watch the experiment unfold.">
   <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%23202727'/%3E%3Cellipse cx='11' cy='16' rx='5' ry='9' transform='rotate(25 11 16)' fill='%23f4f3ed'/%3E%3Cellipse cx='23' cy='16' rx='4' ry='8' transform='rotate(25 23 16)' fill='%237ad7bd'/%3E%3C/svg%3E">
-  <link rel="stylesheet" href="/style.css">
-  <script src="/app.js" defer></script>
+  <link rel="stylesheet" href="style.css">
+  <script src="simulation.js" defer></script>
+  <script src="app.js" defer></script>
 </head>
 <body>
   <main class="app">
+    <noscript>Enable JavaScript to run the coffee bean experiment.</noscript>
     <header class="page-header">
       <div><p class="eyebrow">A little experiment</p><h1>Coffee beans<span class="title-dot">.</span></h1></div>
-      <p class="intro">Two out. One back in.<br> Watch the can change, one draw at a time.</p>
+      <p class="intro">Two out. One back in.<br> <span class="intro-desktop">Watch the can change, one draw at a time.</span><span class="intro-mobile">If the colors match, put back a white bean. Otherwise, put back a black one.</span></p>
     </header>
 
     <div class="workspace">
@@ -50,7 +52,7 @@
       <section class="experiment" aria-label="Bean simulation">
         <div class="can-panel">
           <div class="can-header"><div class="can-heading"><h2>Inside the can</h2><span id="status" class="status">Loading</span></div><div class="live-counts"><span><i class="swatch black"></i><b id="black-count">12</b><span class="count-name"> black</span></span><span><i class="swatch white"></i><b id="white-count">12</b><span class="count-name"> white</span></span></div></div>
-          <div class="canvas-wrap" id="canvas-wrap"><canvas id="bean-canvas" role="img" aria-label="Can of black and white beans"></canvas><div id="loading" class="loading">Filling the can…</div></div>
+          <div class="canvas-wrap" id="canvas-wrap"><canvas id="bean-canvas" role="img" aria-label="Can of black and white beans"></canvas></div>
           <div class="can-footer"><span><strong id="remaining-count">24</strong> <span id="remaining-label">beans remaining</span></span><span id="draw-counter">Draw 0 of 23</span></div>
           <div class="progress-track" role="progressbar" aria-label="Draws completed" aria-valuemin="0" aria-valuemax="23" aria-valuenow="0" id="progress"><div id="progress-fill"></div></div>
         </div>
