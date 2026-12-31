@@ -1,0 +1,70 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="theme-color" content="#202727">
+  <title>Coffee bean experiment</title>
+  <meta name="description" content="Set up a can of black and white beans, choose a speed, and watch the experiment unfold.">
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%23202727'/%3E%3Cellipse cx='11' cy='16' rx='5' ry='9' transform='rotate(25 11 16)' fill='%23f4f3ed'/%3E%3Cellipse cx='23' cy='16' rx='4' ry='8' transform='rotate(25 23 16)' fill='%237ad7bd'/%3E%3C/svg%3E">
+  <link rel="stylesheet" href="/style.css">
+  <script src="/app.js" defer></script>
+</head>
+<body>
+  <main class="app">
+    <header class="page-header">
+      <div><p class="eyebrow">A little experiment</p><h1>Coffee beans<span class="title-dot">.</span></h1></div>
+      <p class="intro">Two out. One back in.<br> Watch the can change, one draw at a time.</p>
+    </header>
+
+    <div class="workspace">
+      <aside class="controls" aria-label="Experiment controls">
+        <form id="setup-form" novalidate>
+          <div class="section-title"><span class="section-number">01</span><h2>Fill your can</h2></div>
+          <div class="count-inputs">
+            <label for="black-input"><span class="field-label"><i class="swatch black"></i>Black beans</span><input id="black-input" type="number" min="0" max="1000" step="1" value="12" inputmode="numeric" required></label>
+            <label for="white-input"><span class="field-label"><i class="swatch white"></i>White beans</span><input id="white-input" type="number" min="0" max="1000" step="1" value="12" inputmode="numeric" required></label>
+          </div>
+          <p class="field-help">1–1,000 beans in total.</p>
+          <details class="seed-details"><summary>Repeat a random sequence</summary><label for="seed-input">Draw seed <span class="optional">(optional)</span><input id="seed-input" type="number" step="1" placeholder="Random" inputmode="numeric"></label><p class="field-help">Same counts and seed, same draws.</p></details>
+          <button class="button fill-button" id="fill-button" type="submit">Fill can <span aria-hidden="true">↻</span></button>
+          <p id="setup-error" class="error" role="alert" hidden></p>
+        </form>
+
+        <section class="speed-section" aria-labelledby="speed-title">
+          <div class="section-title"><span class="section-number">02</span><h2 id="speed-title">Set the pace</h2></div>
+          <div class="speed-heading"><label for="speed-number">Draws per second</label><div class="speed-value"><input id="speed-number" type="number" value="2" min="0.25" max="30" step="0.25" aria-label="Running speed in hertz"><span>Hz</span></div></div>
+          <input id="speed-range" class="speed-range" type="range" min="0" max="100" value="43" step="1" aria-label="Running speed slider">
+          <div class="range-labels"><span>0.25 Hz</span><span>30 Hz</span></div>
+        </section>
+
+        <section class="rules" aria-labelledby="rules-title">
+          <h2 id="rules-title">The only rules</h2>
+          <div class="rule"><span class="mini-pair"><i class="swatch black"></i><i class="swatch black"></i><span class="or">or</span><i class="swatch white"></i><i class="swatch white"></i></span><span class="rule-arrow" aria-hidden="true">→</span><i class="swatch white"></i><span class="sr-only">Two beans of the same color become a white bean.</span></div>
+          <p>Same color → white bean</p>
+          <div class="rule"><span class="mini-pair"><i class="swatch black"></i><i class="swatch white"></i></span><span class="rule-arrow" aria-hidden="true">→</span><i class="swatch black"></i><span class="sr-only">Two different colored beans become a black bean.</span></div>
+          <p>Different colors → black bean</p>
+        </section>
+      </aside>
+
+      <section class="experiment" aria-label="Bean simulation">
+        <div class="can-panel">
+          <div class="can-header"><div class="can-heading"><h2>Inside the can</h2><span id="status" class="status">Loading</span></div><div class="live-counts"><span><i class="swatch black"></i><b id="black-count">12</b><span class="count-name"> black</span></span><span><i class="swatch white"></i><b id="white-count">12</b><span class="count-name"> white</span></span></div></div>
+          <div class="canvas-wrap" id="canvas-wrap"><canvas id="bean-canvas" role="img" aria-label="Can of black and white beans"></canvas><div id="loading" class="loading">Filling the can…</div></div>
+          <div class="can-footer"><span><strong id="remaining-count">24</strong> <span id="remaining-label">beans remaining</span></span><span id="draw-counter">Draw 0 of 23</span></div>
+          <div class="progress-track" role="progressbar" aria-label="Draws completed" aria-valuemin="0" aria-valuemax="23" aria-valuenow="0" id="progress"><div id="progress-fill"></div></div>
+        </div>
+
+        <div class="transport"><div class="playback-buttons"><button type="button" class="button button-primary" id="play-button" disabled><span id="play-icon" aria-hidden="true">▶</span><span id="play-label">Run experiment</span></button><button type="button" class="button" id="step-button" disabled><span aria-hidden="true">▸|</span> Step</button><button type="button" class="button button-quiet" id="reset-button" disabled><span aria-hidden="true">↺</span> Reset</button></div><span id="seed-display" class="seed-display"></span></div>
+
+        <div class="draw-panel" aria-label="Most recent draw">
+          <div class="draw-description"><p class="eyebrow" id="draw-eyebrow">The next move</p><h3 id="draw-title">Ready when you are.</h3><p id="draw-description">Start the experiment or take it one step at a time.</p></div>
+          <div class="draw-equation" aria-hidden="true"><div class="draw-pair"><span class="bean-slot empty" id="draw-first"></span><span class="plus">+</span><span class="bean-slot empty" id="draw-second"></span></div><span class="equation-arrow">→</span><span class="bean-slot empty" id="draw-result"></span></div>
+        </div>
+        <p id="announcement" class="sr-only" aria-live="polite"></p>
+      </section>
+    </div>
+    <footer class="page-footer"><span>Choose a starting point. See what happens.</span><span id="footer-hint">Each draw is random, without replacement.</span></footer>
+  </main>
+</body>
+</html>
